@@ -32,61 +32,29 @@
             overflow: hidden;
             background: var(--sky-soft);
         }
-        /* Header Bar Biru Muda di Bagian Atas */
+        /* Header Bar Biru Muda - Hanya Judul di Tengah Atas */
         #top-navbar {
             position: fixed;
             top: 0;
             left: 0;
             right: 0;
-            height: 60px;
+            height: 58px;
             background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
             border-bottom: 1.5px solid #7dd3fc;
             box-shadow: 0 2px 10px rgba(2, 132, 199, 0.14);
             z-index: 1200;
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            justify-content: center;
             padding: 0 18px;
             box-sizing: border-box;
         }
-        .nav-brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            min-width: 150px;
-        }
-        .nav-brand-badge {
-            width: 34px;
-            height: 34px;
-            border-radius: 9px;
-            background: #0284c7;
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 2px 6px rgba(2, 132, 199, 0.3);
-            flex-shrink: 0;
-        }
-        .nav-brand-text {
-            display: flex;
-            flex-direction: column;
-        }
-        .nav-brand-text strong {
-            font-size: 13px;
-            color: var(--sky-text);
-            letter-spacing: 0.3px;
-        }
-        .nav-brand-text span {
-            font-size: 11px;
-            color: var(--sky-subtext);
-        }
         .nav-title-center {
             text-align: center;
-            padding: 0 12px;
         }
         .nav-title-center h1 {
             margin: 0;
-            font-size: 15.5px;
+            font-size: 16px;
             font-weight: 700;
             color: var(--sky-text);
             line-height: 1.25;
@@ -99,42 +67,15 @@
             text-transform: uppercase;
             color: var(--sky-subtext);
         }
-        .nav-stats-group {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .stat-pill {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(255, 255, 255, 0.85);
-            border: 1px solid #7dd3fc;
-            border-radius: 20px;
-            padding: 4px 11px;
-            font-size: 11.5px;
-            color: var(--sky-text);
-            white-space: nowrap;
-        }
-        .stat-dot {
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            flex-shrink: 0;
-        }
-        .stat-pill b {
-            font-size: 12.5px;
-            color: #0284c7;
-        }
         /* Area Peta di Bawah Header */
         #map {
             position: absolute;
-            top: 60px;
+            top: 58px;
             bottom: 0;
             left: 0;
             right: 0;
             width: 100%;
-            height: calc(100% - 60px);
+            height: calc(100% - 58px);
         }
         /* Hilangkan garis fokus biru bawaan browser saat poligon diklik */
         path.leaflet-interactive:focus,
@@ -250,8 +191,8 @@
         }
         .leaflet-control-layers-list {
             display: block !important;
-            min-width: 265px !important;
-            max-width: 310px !important;
+            min-width: 275px !important;
+            max-width: 320px !important;
             padding: 0 !important;
             margin: 0 !important;
         }
@@ -263,20 +204,11 @@
             background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
             border-bottom: 1px solid #7dd3fc;
         }
-        .layers-header-info {
-            display: flex;
-            flex-direction: column;
-        }
         .layers-header-title {
             font-size: 13px;
             font-weight: 700;
             color: var(--sky-text);
             letter-spacing: 0.3px;
-        }
-        .layers-header-sub {
-            font-size: 11px;
-            color: var(--sky-subtext);
-            margin-top: 1px;
         }
         .custom-layers-btn-close {
             width: 26px;
@@ -301,17 +233,26 @@
         }
         .leaflet-layerstree-root {
             padding: 10px 12px 12px 12px !important;
+            max-height: calc(100vh - 210px);
+            overflow-y: auto;
         }
-        /* Sembunyikan simbol + / - pengganggu di atas daftar layer */
+        /* Sembunyikan simbol + / - dan separator pengganggu di atas daftar layer sepenuhnya */
+        .leaflet-control-layers-separator,
+        .leaflet-layerstree-switcher,
+        .leaflet-layerstree-header-pointer,
         .leaflet-layerstree-root > .leaflet-layerstree-node > .leaflet-layerstree-header {
             display: none !important;
+            height: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+        .leaflet-control-layers-overlays {
+            font-size: 0 !important;
+            line-height: 0 !important;
         }
         .leaflet-layerstree-root > .leaflet-layerstree-node > .leaflet-layerstree-children {
             padding-left: 0 !important;
             margin-left: 0 !important;
-        }
-        .leaflet-layerstree-header-pointer {
-            display: none !important;
         }
         /* Kartu Layer di Dalam Legenda */
         .leaflet-layerstree-children > .leaflet-layerstree-node {
@@ -368,6 +309,7 @@
             font-weight: 500 !important;
             font-size: 12px !important;
             color: #334155 !important;
+            line-height: 1.3 !important;
         }
         .leaflet-layerstree-header-name table td:first-child {
             width: 22px !important;
@@ -377,6 +319,16 @@
         .leaflet-layerstree-header-name table td img {
             margin: 0 auto !important;
             display: block !important;
+        }
+        /* Simbol Garis Batas Administrasi di Legenda */
+        .legend-admin-line {
+            display: inline-block;
+            width: 18px;
+            height: 0;
+            border-top: 2.5px dashed #1e293b;
+            vertical-align: middle;
+            margin-right: 6px;
+            margin-top: -2px;
         }
 
         /* Floating Dock Analisis Spasial di Bagian Bawah */
@@ -487,33 +439,18 @@
             font-weight: 600;
             box-shadow: 0 2px 8px rgba(2, 132, 199, 0.14);
         }
-        @media (max-width: 960px) {
-            .nav-stats-group, .nav-brand-text { display: none; }
+        @media (max-width: 768px) {
             .nav-title-center h1 { font-size: 13.5px; }
         }
         </style>
         <title>Peta Risiko Banjir dan Sebaran Survei Penanggulangan Banjir di Kota Administrasi Jakarta Timur</title>
     </head>
     <body>
-        <!-- Header Bar Biru Muda -->
+        <!-- Header Bar Biru Muda (Judul di Tengah Atas) -->
         <header id="top-navbar">
-            <div class="nav-brand">
-                <div class="nav-brand-badge">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
-                </div>
-                <div class="nav-brand-text">
-                    <strong>MONITORING BANJIR</strong>
-                    <span>Jakarta Timur</span>
-                </div>
-            </div>
             <div class="nav-title-center">
                 <h1>Peta Risiko Banjir dan Sebaran Survei Penanggulangan Banjir</h1>
                 <p>Kota Administrasi Jakarta Timur &bull; Provinsi DKI Jakarta</p>
-            </div>
-            <div class="nav-stats-group">
-                <div class="stat-pill"><span class="stat-dot" style="background:#866be6;"></span>Tenaga <b id="cnt-tenaga">0</b></div>
-                <div class="stat-pill"><span class="stat-dot" style="background:#1d7580;"></span>Peralatan <b id="cnt-alat">0</b></div>
-                <div class="stat-pill"><span class="stat-dot" style="background:#5f8aca;"></span>Rescue <b id="cnt-rescue">0</b></div>
             </div>
         </header>
 
@@ -760,7 +697,7 @@
         abstract.show = function () {
             this._div.classList.remove("abstract");
             this._div.classList.add("abstractUncollapsed");
-            this._div.innerHTML = '<strong>Informasi Peta &amp; Sumber Data</strong><br>Pemetaan zonasi tingkat risiko banjir, jaringan sungai, dan sebaran aksi penanggulangan banjir di Kota Administrasi Jakarta Timur.<br><span style="color:#0369a1;font-size:11px;">Sumber: Geoportal DKI Jakarta (Jakarta Satu) – DCKTRP Provinsi DKI Jakarta.</span>';
+            this._div.innerHTML = '<strong>Informasi Peta &amp; Sumber Data</strong><br>Pemetaan zonasi tingkat risiko banjir, jaringan sungai, batas administrasi, dan sebaran aksi penanggulangan banjir di Kota Administrasi Jakarta Timur.<br><span style="color:#0369a1;font-size:11px;">Sumber: Geoportal DKI Jakarta (Jakarta Satu) – DCKTRP Provinsi DKI Jakarta.</span>';
         };
         abstract.addTo(map);
 
@@ -785,20 +722,20 @@
         var bounds_group = new L.featureGroup([]);
         function setBounds() {}
 
-        // Basemap OSM Standard
-        map.createPane('pane_OSMStandard_0');
-        map.getPane('pane_OSMStandard_0').style.zIndex = 400;
-        var layer_OSMStandard_0 = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            pane: 'pane_OSMStandard_0',
+        // Basemap Esri World Topographic Map (Esri Topo)
+        map.createPane('pane_EsriTopo_0');
+        map.getPane('pane_EsriTopo_0').style.zIndex = 400;
+        var layer_EsriTopo_0 = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+            pane: 'pane_EsriTopo_0',
             opacity: 1.0,
-            attribution: '<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors, CC-BY-SA</a>',
+            attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ, TomTom, Intermap, iPC, USGS, FAO, NPS, NRCAN, GeoBase, Kadaster NL, Ordnance Survey, Esri Japan, METI, Esri China (Hong Kong), and the GIS User Community',
             minZoom: 1,
             maxZoom: 28,
             minNativeZoom: 0,
             maxNativeZoom: 19,
             keepBuffer: 4
         });
-        map.addLayer(layer_OSMStandard_0);
+        map.addLayer(layer_EsriTopo_0);
 
         // Layer 1: Tingkat Risiko Banjir
         function pop_TingkatRisikoBanjir_1(feature, layer) {
@@ -860,6 +797,33 @@
         bounds_group.addLayer(layer_TingkatRisikoBanjir_1);
         map.addLayer(layer_TingkatRisikoBanjir_1);
 
+        // Layer Baru: Batas Administrasi Kota Administrasi Jakarta Timur
+        map.createPane('pane_BatasAdminJaktim');
+        map.getPane('pane_BatasAdminJaktim').style.zIndex = 402;
+        var batasAdminGeoJSON = null;
+        try {
+            var clonedPolygons = JSON.parse(JSON.stringify(json_TingkatRisikoBanjir_1));
+            clonedPolygons.features.forEach(function(f) {
+                f.properties = { wilayah: 'Kota Administrasi Jakarta Timur' };
+            });
+            batasAdminGeoJSON = turf.dissolve(clonedPolygons, { propertyName: 'wilayah' });
+        } catch (err) {
+            batasAdminGeoJSON = json_TingkatRisikoBanjir_1;
+        }
+        var layer_BatasAdminJaktim = new L.geoJson(batasAdminGeoJSON, {
+            pane: 'pane_BatasAdminJaktim',
+            interactive: false,
+            style: {
+                color: '#1e293b',
+                weight: 2.2,
+                opacity: 0.9,
+                dashArray: '6, 4',
+                fill: false,
+                fillOpacity: 0
+            }
+        });
+        map.addLayer(layer_BatasAdminJaktim);
+
         // Layer 2: Jaringan Sungai
         function pop_JaringanSungai_2(feature, layer) {
             layer.on({
@@ -904,7 +868,7 @@
             };
         }
         map.createPane('pane_JaringanSungai_2');
-        map.getPane('pane_JaringanSungai_2').style.zIndex = 402;
+        map.getPane('pane_JaringanSungai_2').style.zIndex = 403;
         var layer_JaringanSungai_2 = new L.geoJson(json_JaringanSungai_2, {
             attribution: '',
             interactive: true,
@@ -976,7 +940,7 @@
             }
         }
         map.createPane('pane_AksiSurveiPenanggulanganBanjir_3');
-        map.getPane('pane_AksiSurveiPenanggulanganBanjir_3').style.zIndex = 403;
+        map.getPane('pane_AksiSurveiPenanggulanganBanjir_3').style.zIndex = 404;
         var layer_AksiSurveiPenanggulanganBanjir_3 = new L.geoJson(json_AksiSurveiPenanggulanganBanjir_3, {
             attribution: '',
             interactive: true,
@@ -990,20 +954,6 @@
         });
         bounds_group.addLayer(layer_AksiSurveiPenanggulanganBanjir_3);
         map.addLayer(layer_AksiSurveiPenanggulanganBanjir_3);
-
-        // Hitung Otomatis Jumlah Titik per Kategori di Header Bar
-        (function countStats() {
-            var cTenaga = 0, cAlat = 0, cRescue = 0;
-            json_AksiSurveiPenanggulanganBanjir_3.features.forEach(function (f) {
-                var jenis = String(f.properties['PNGLN'] || '').trim();
-                if (jenis === 'Bantuan Kerja Bakti (Tenaga)') cTenaga++;
-                else if (jenis === 'Bantuan Peralatan Kerja Bakti') cAlat++;
-                else if (jenis === 'Rescue/Evakuasi') cRescue++;
-            });
-            document.getElementById('cnt-tenaga').textContent = cTenaga;
-            document.getElementById('cnt-alat').textContent = cAlat;
-            document.getElementById('cnt-rescue').textContent = cRescue;
-        })();
 
         // Kontrol Pencarian Alamat (Nominatim OSM)
         const url = {"Nominatim OSM": "https://nominatim.openstreetmap.org/search?format=geojson&addressdetails=1&"};
@@ -1041,12 +991,13 @@
             last.style.display = (last.style.display === "none") ? "block" : "none";
         });
 
-        // Kontrol Legenda Biru Muda di Kanan Atas
+        // Kontrol Legenda Biru Muda di Kanan Atas (Tanpa "-" & Tanpa Subjudul)
         var overlaysTree = [
             {label: 'Aksi & Survei Penanggulangan Banjir<table><tr><td><img src="legend/AksiSurveiPenanggulanganBanjir_3_BantuanKerjaBaktiTenaga0.png" /></td><td>Bantuan Kerja Bakti (Tenaga)</td></tr><tr><td><img src="legend/AksiSurveiPenanggulanganBanjir_3_BantuanPeralatanKerjaBakti1.png" /></td><td>Bantuan Peralatan Kerja Bakti</td></tr><tr><td><img src="legend/AksiSurveiPenanggulanganBanjir_3_RescueEvakuasi2.png" /></td><td>Rescue/Evakuasi</td></tr></table>', layer: layer_AksiSurveiPenanggulanganBanjir_3},
             {label: '<img src="legend/JaringanSungai_2.png" /> Jaringan Sungai', layer: layer_JaringanSungai_2},
+            {label: '<span class="legend-admin-line"></span> Batas Administrasi Jakarta Timur', layer: layer_BatasAdminJaktim},
             {label: 'Tingkat Risiko Banjir<table><tr><td><img src="legend/TingkatRisikoBanjir_1_Berat0.png" /></td><td>Berat</td></tr><tr><td><img src="legend/TingkatRisikoBanjir_1_Sedang1.png" /></td><td>Sedang</td></tr><tr><td><img src="legend/TingkatRisikoBanjir_1_Ringan2.png" /></td><td>Ringan</td></tr></table>', layer: layer_TingkatRisikoBanjir_1},
-            {label: 'OSM Standard', layer: layer_OSMStandard_0},
+            {label: 'Esri Topographic', layer: layer_EsriTopo_0},
         ];
         var lay = L.control.layers.tree(null, overlaysTree, {
             collapsed: false,
@@ -1070,13 +1021,25 @@
 
             var headerBar = document.createElement('div');
             headerBar.className = 'layers-header-bar';
-            headerBar.innerHTML = '<div class="layers-header-info"><span class="layers-header-title">LAYER &amp; LEGENDA</span><span class="layers-header-sub">Atur visibilitas &amp; simbol peta</span></div><span class="custom-layers-btn-close" title="Tutup"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span>';
+            headerBar.innerHTML = '<span class="layers-header-title">LAYER &amp; LEGENDA</span><span class="custom-layers-btn-close" title="Tutup"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span>';
             layersContainer.insertBefore(headerBar, layersContainer.firstChild);
 
             var closeBtn = headerBar.querySelector('.custom-layers-btn-close');
             closeBtn.addEventListener('click', function() {
                 controlLayersElement.classList.add('panel-collapsed');
             });
+
+            // Hapus langsung node teks "-" atau separator yang terselip di panel layer
+            layersContainer.querySelectorAll('.leaflet-control-layers-separator, .leaflet-layerstree-switcher').forEach(function(el) {
+                el.remove();
+            });
+            var walker = document.createTreeWalker(layersContainer, NodeFilter.SHOW_TEXT, null, false);
+            var textNode;
+            while ((textNode = walker.nextNode())) {
+                if (textNode.nodeValue.trim() === '-' || textNode.nodeValue.trim() === '–') {
+                    textNode.nodeValue = '';
+                }
+            }
 
             if (window.innerWidth < 768) {
                 controlLayersElement.classList.add('panel-collapsed');
